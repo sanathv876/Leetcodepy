@@ -15,31 +15,19 @@ class Solution:
         index['['] = ']'
         index['{'] = '}'
 
-        stack = [s[0]]
-        length = len(s)
-        i = 1 #s
-        j = 0 #stack
-        while i < length or j > 0:
-            if s[i] in index:
-                stack.append(s[i])
-                j+=1
+
+        stack = []
+        for char in s:
+            if char in index:
+                stack.append(char)
             else:
-                if s[i] == index[stack[j]]:
-                    stack.pop()
-                    j-=1
+                if not stack:
+                    return False
+                if index[stack.pop()] != char:
+                    return False
 
-            i+=1
+        return not stack
 
-
-
-
-
-
-
-        if stack:
-            return False
-        else:
-            return True
 
 
 s = "([])"
